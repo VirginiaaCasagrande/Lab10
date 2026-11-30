@@ -1,21 +1,24 @@
 from database.DB_connect import DBConnect
+from model.filiale import Filiale
 
 class DAO:
     """
         Implementare tutte le funzioni necessarie a interrogare il database.
         """
 
-    def read_all_filiali(self):
+    @staticmethod
+    def read_all_filiali():
         connection = DBConnect.get_connection()
         try:
             cursor = connection.cursor(dictionary=True)
             try:
-                query = 'SELECT * FROM filialE'
+                query = 'SELECT * FROM filiale'
                 cursor.execute(query)
 
                 result = []
                 for row in cursor:
-                    result.append(row)
+                    f = Filiale(row['id'], row['codice'], row['nome'], row['citta'], row['provincia'], row['latitudine'], row['longitudine'])
+                    result.append(f)
                 return result
 
             finally:
@@ -24,8 +27,8 @@ class DAO:
             connection.close()
 
 
-
-    def read_all_bonifici(self):
+    @staticmethod
+    def read_all_bonifici():
         connection = DBConnect.get_connection()
 
         try:
@@ -48,12 +51,3 @@ class DAO:
         finally:
             connection.close()
 
-
-
-
-
-
-
-
-
-    # TODO
